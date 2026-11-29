@@ -1,4 +1,4 @@
-from flask import Flask, render_template_string, request, redirect, url_for
+﻿from flask import Flask, render_template_string, request, redirect, url_for
 import os
 import tempfile
 from openpyxl import Workbook, load_workbook
@@ -85,7 +85,7 @@ base_template = """
 <!-- Sidebar -->
 <aside class="w-64 bg-indigo-900 text-white flex flex-col">
   <div class="text-2xl font-bold p-6 border-b border-indigo-700 flex items-center gap-2">
-    <p class="text-sm text-indigo-200 mt-2 px-6">👋 {{ session.get('user') }} ({{ session.get('role') }})</p>
+    <p class="text-sm text-indigo-200 mt-2 px-6">ðŸ‘‹ {{ session.get('user') }} ({{ session.get('role') }})</p>
     <i class="fa-solid fa-user-graduate text-yellow-400"></i> Career Guide
   </div>
 
@@ -121,7 +121,7 @@ base_template = """
   </nav>
 
   <footer class="p-4 text-xs text-center text-gray-300 border-t border-indigo-700">
-    © 2025 Interns Career Portal
+    Â© 2025 Interns Career Portal
   </footer>
 </aside>
 
@@ -156,14 +156,14 @@ def home():
     completed = sum(1 for i in interns if i['status'] == "Completed")
 
     if role == "Admin":
-        role_msg = f"<p class='text-lg text-gray-700 mt-4'>👑 Logged in as <b>Admin</b> — You can manage all interns and mentors.</p>"
+        role_msg = f"<p class='text-lg text-gray-700 mt-4'>ðŸ‘‘ Logged in as <b>Admin</b> â€” You can manage all interns and mentors.</p>"
     elif role == "Mentor":
-        role_msg = f"<p class='text-lg text-gray-700 mt-4'>🧑‍🏫 Logged in as <b>Mentor</b> — You can view and guide interns in your department.</p>"
+        role_msg = f"<p class='text-lg text-gray-700 mt-4'>ðŸ§‘â€ðŸ« Logged in as <b>Mentor</b> â€” You can view and guide interns in your department.</p>"
     else:
-        role_msg = f"<p class='text-lg text-gray-700 mt-4'>🙋 Logged in as <b>Intern</b> — View your progress and explore learning modules.</p>"
+        role_msg = f"<p class='text-lg text-gray-700 mt-4'>ðŸ™‹ Logged in as <b>Intern</b> â€” View your progress and explore learning modules.</p>"
 
     content = f"""
-    <h2 class='text-3xl font-semibold text-indigo-900 mb-6'>📊 Dashboard Overview</h2>
+    <h2 class='text-3xl font-semibold text-indigo-900 mb-6'>ðŸ“Š Dashboard Overview</h2>
     <div class='grid md:grid-cols-3 gap-6'>
       <div class='bg-orange-100 rounded-xl p-6 text-center shadow'>
         <p class='text-5xl font-bold text-orange-600'>{total}</p>
@@ -179,7 +179,7 @@ def home():
       </div>
     </div>
     {role_msg}
-    <p class='mt-10 text-gray-600 text-center text-lg'>Welcome to the <b>Intern & Career Guide</b> — your AI-powered internship and career navigator 🚀</p>
+    <p class='mt-10 text-gray-600 text-center text-lg'>Welcome to the <b>Intern & Career Guide</b> â€” your AI-powered internship and career navigator ðŸš€</p>
     """
     return render_template_string(base_template, title="Dashboard", content=content)
 
@@ -189,7 +189,7 @@ def registration():
     role = session.get('role', 'Admin')  # Using session role
 
     if role not in ['Admin', 'Mentor']:
-        error_msg = "<div class='bg-red-50 border-l-4 border-red-500 text-red-800 p-4 rounded-md mb-5'>❌ Access denied! Only Admins or Mentors can register interns.</div>"
+        error_msg = "<div class='bg-red-50 border-l-4 border-red-500 text-red-800 p-4 rounded-md mb-5'>âŒ Access denied! Only Admins or Mentors can register interns.</div>"
         return render_template_string(base_template, title="Access Denied", content=error_msg)
 
     if request.method == 'POST':
@@ -209,13 +209,13 @@ def registration():
 
             success_msg = f"""
             <div class='bg-green-50 border-l-4 border-green-500 text-green-800 p-4 rounded-md mb-5'>
-              ✅ <b>{name}</b> registered successfully! Login with username: <b>{username}</b> and password: <b>{password}</b>
+              âœ… <b>{name}</b> registered successfully! Login with username: <b>{username}</b> and password: <b>{password}</b>
             </div>
             """
             return render_template_string(base_template, title="Registration Successful", content=success_msg + registration_form_html())
 
         except Exception as e:
-            error_msg = f"<div class='bg-red-50 border-l-4 border-red-500 text-red-800 p-4 rounded-md'>❌ Error: {e}</div>"
+            error_msg = f"<div class='bg-red-50 border-l-4 border-red-500 text-red-800 p-4 rounded-md'>âŒ Error: {e}</div>"
             return render_template_string(base_template, title="Registration Error", content=error_msg + registration_form_html())
 
     return render_template_string(base_template, title="Register Intern", content=registration_form_html())
@@ -224,7 +224,7 @@ def registration():
 def registration_form_html():
     """Styled registration form with dropdown for department"""
     return """
-    <h2 class='text-3xl font-semibold text-indigo-900 mb-4'>📝 Intern Registration Form</h2>
+    <h2 class='text-3xl font-semibold text-indigo-900 mb-4'>ðŸ“ Intern Registration Form</h2>
     <p class='text-gray-700 mb-5'>Fill in the details below to register for the internship program.</p>
 
     <form method='post' style='max-width:700px; margin:auto;'>
@@ -276,7 +276,7 @@ def onboarding():
 
             rows = "".join(f"<tr><td class='border p-3'>{i['name']}</td><td class='border p-3'>{i['dept']}</td><td class='border p-3'>{i['status']}</td></tr>" for i in interns)
             content = f"""
-    <h2 class='text-3xl font-semibold text-indigo-900 mb-6'>🧭 Onboarding Status</h2>
+    <h2 class='text-3xl font-semibold text-indigo-900 mb-6'>ðŸ§­ Onboarding Status</h2>
     <table class='w-full border border-gray-300 rounded-lg overflow-hidden'>
       <thead class='bg-indigo-100'>
         <tr><th class='p-3'>Name</th><th class='p-3'>Department</th><th class='p-3'>Status</th></tr>
@@ -335,7 +335,7 @@ def modules():
 
     # Generate HTML
     content = """
-    <h2 class='text-3xl font-semibold text-indigo-900 mb-4'>📚 Training Modules Overview</h2>
+    <h2 class='text-3xl font-semibold text-indigo-900 mb-4'>ðŸ“š Training Modules Overview</h2>
     <p class='text-gray-700 mb-6'>Explore your learning roadmap with categorized modules to build both technical and soft skills.</p>
     """
 
@@ -369,7 +369,7 @@ def modules():
 
     content += """
     <div class='mt-6 p-4 bg-indigo-50 rounded-xl border border-indigo-100'>
-      <h3 class='text-xl font-semibold text-indigo-800 mb-2'>✨ Pro Tip</h3>
+      <h3 class='text-xl font-semibold text-indigo-800 mb-2'>âœ¨ Pro Tip</h3>
       <p class='text-gray-700'>Complete at least one module from each category to unlock the <b>"All-Rounder Badge"</b> in your intern profile.</p>
     </div>
     """
@@ -472,8 +472,8 @@ def career_guide():
         top_careers = sorted(zip(career_classes, career_probs), key=lambda x: x[1], reverse=True)[:3]
 
         result = f"""
-        <h2 class='text-3xl font-semibold text-indigo-900 mb-6'>🎯 Your Personalized Recommendations</h2>
-        <p class='text-gray-700 mb-5'>📘 <b>GPA:</b> {gpa} | 💼 <b>Past Internship:</b> {experience}</p>
+        <h2 class='text-3xl font-semibold text-indigo-900 mb-6'>ðŸŽ¯ Your Personalized Recommendations</h2>
+        <p class='text-gray-700 mb-5'>ðŸ“˜ <b>GPA:</b> {gpa} | ðŸ’¼ <b>Past Internship:</b> {experience}</p>
         <div class='grid md:grid-cols-2 gap-6'>
         """
 
@@ -519,7 +519,7 @@ def career_guide():
                 <input type="hidden" name="interests" value="{interests}">
                 <button type="submit"
                     class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-2 rounded-lg shadow-md transition">
-                    ⬇️ Download Career Report (PDF)
+                    â¬‡ï¸ Download Career Report (PDF)
                 </button>
             </form>
         </div>
@@ -529,7 +529,7 @@ def career_guide():
 
     # ===== Form with GPA + Experience =====
     form_html = f"""
-    <h2 class='text-3xl font-semibold text-indigo-900 mb-6'>🧭 AI-Powered Career Guidance</h2>
+    <h2 class='text-3xl font-semibold text-indigo-900 mb-6'>ðŸ§­ AI-Powered Career Guidance</h2>
     <form method='post' class='space-y-5'>
 
       <div>
@@ -600,7 +600,7 @@ def career_guide():
 @app.route('/contact')
 def contact():
     content = """
-    <h2 class='text-3xl font-semibold text-indigo-900 mb-6'>📞 Contact Us</h2>
+    <h2 class='text-3xl font-semibold text-indigo-900 mb-6'>ðŸ“ž Contact Us</h2>
     <p class='text-lg text-gray-700'>Email: <b>support@interncareerguide.com</b></p>
     <p class='text-lg text-gray-700'>Helpline: <b>+91-8714460273</b></p>
     """
@@ -640,6 +640,8 @@ def download_report():
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
-    app.run(debug=True, host="0.0.0.0", port=port)
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1", host="0.0.0.0", port=port)
+
+
 
 
